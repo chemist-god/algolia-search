@@ -1,0 +1,131 @@
+/* FORCE DARK TEXT (Fixes white-on-white bug) */
+:root {
+  --primary: #00baf3;
+  --bg-main: #f4f7f6;
+  --text-dark: #222222;
+  --text-muted: #555555;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header Styling */
+.header {
+  background: #12141d;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.logo {
+  color: white;
+  margin-top: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--primary); }
+
+/* Search Input Tweaks */
+.ais-SearchBox-input {
+  border-radius: 50px !important;
+  border: 2px solid transparent !important;
+  padding: 15px 30px !important;
+  font-size: 1.1rem !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+}
+
+.ais-SearchBox-input:focus {
+  border-color: var(--primary) !important;
+  outline: none;
+}
+
+/* Main Grid */
+.container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  max-width: 1300px;
+  margin: 3rem auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Fix Filter Visibility */
+.filter-title {
+  color: var(--text-dark);
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.ais-RefinementList-label {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* Movie Card Professionalism */
+.ais-Hits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+}
+
+.hit-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.hit-card:hover {
+  transform: translateY(-8px);
+}
+
+.hit-image img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.hit-content {
+  padding: 1.25rem;
+}
+
+.hit-title {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  /* Prevent title overflow */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hit-description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  /* Truncate text to 3 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Highlight Color */
+.ais-Highlight-nonHighlighted { color: inherit; }
+.ais-Highlight-highlighted {
+  background: rgba(0, 186, 243, 0.2);
+  color: #00779b;
+  font-style: normal;
+}
